@@ -1,0 +1,45 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Local settings
+.vscode/
+.idea/
+
+# Assets with unverified redistribution rights; keep locally, do not publish
+app/routers/Google Gemini_files/
+static/brands/
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Адмін-панель RentalCRM</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <h2>📋 Керування замовленнями</h2>
+        <table class="table table-bordered table-striped mt-3 bg-white">
+            <thead class="table-dark">
+                <tr>
+                    <th>№</th>
+                    <th>Інструмент</th>
+                    <th>Клієнт</th>
+                    <th>Телефон</th>
+                    <th>Статус</th>
+                    <th>Дія</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>{{ order.id }}</td>
+                    <td>{{ order.tool.brand }} {{ order.tool.name }}</td>
+                    <td>{{ order.client.full_name }}</td>
+                    <td>{{ order.client.phone }}</td>
+                    <td>
+                        {% if order.is_closed %}
+                        <span class="badge bg-success">Повернуто</span>
+                        {% else %}
+                        <span class="badge bg-warning text-dark">В оренді</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if not order.is_closed %}
+                        <form action="/api/orders/{{ order.id }}/close" method="post">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                            <button class="btn btn-sm btn-primary">Повернути інструмент</button>
+                        </form>
+                        {% else %}
+                        —
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

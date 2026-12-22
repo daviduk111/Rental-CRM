@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentalCRM | Прокат інструменту</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-light fixed-top navbar-custom px-md-5">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold text-dark fs-4" href="#">RENTAL<span class="text-warning">PRO</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+<a class="nav-link position-relative" href="/repair">
+    🔧 Ремонт
+    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+        NEW
+    </span>
+<a class="nav-link position-relative d-inline-flex align-items-center" href="/catalog">
+    <i class="bi bi-grid-3x3-gap me-2"></i> Каталог
+
+</a>
+        </span>
+    </a>
+</li>
+
+                <li class="nav-item"><a class="nav-link" href="#delivery-section"><i class="bi bi-truck me-1"></i> Доставка</a></li>
+                <li class="nav-item"><a class="nav-link" href="#rules-section"><i class="bi bi-info-circle me-1"></i> Штрафи та правила</a></li>
+                <li class="nav-item"><a class="nav-link" href="javascript:void(0)" onclick="openReviewsGallery()"><i class="bi bi-chat-dots me-1"></i> Відгуки</a></li>
+                <li class="nav-item ms-lg-3 d-none d-md-block">
+    <span class="badge bg-success-subtle text-success border border-success rounded-pill px-3 py-2">
+        <i class="bi bi-shield-lock-fill me-1"></i> SSL Protected
+    </span>
+</li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="hero-bg text-center d-flex align-items-center justify-content-center text-white">
+    <div class="container" data-aos="zoom-in">
+                <span class="badge bg-warning text-dark mb-3 px-3 py-2 rounded-pill fw-bold">№1 В ОРЕНДІ ІНСТРУМЕНТУ</span>
+        <h1 class="display-1 fw-extrabold mb-3">Будуй <span class="text-warning">професійно</span></h1>
+        <p class="lead fs-3 opacity-75 mb-5">Беріть найкраще обладнання в декілька кліків.</p>
+        <div class="d-flex justify-content-center gap-3">
+    <a href="/catalog" class="btn btn-warning btn-lg rounded-pill px-5 fw-bold shadow-lg py-3">
+        Почати роботу
+    </a>
+</div>
+    </div>
+</section>
+
+<section class="container my-5 py-5">
+    <div class="row g-4 text-center">
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="glass-card h-100 p-5 rounded-5 shadow-sm">
+                <div class="icon-box bg-warning-subtle text-warning rounded-circle mx-auto mb-4" style="width: 80px; height: 80px; line-height: 80px;">
+                    <i class="bi bi-shield-check h1 mb-0"></i>
+                </div>
+                <h4 class="fw-bold">Гарантія якості</h4>
+                <p class="text-muted">Лише оригінальний інструмент Makita, Bosch, DeWalt.</p>
+            </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="glass-card h-100 p-5 rounded-5 shadow-sm">
+                <div class="icon-box bg-warning-subtle text-warning rounded-circle mx-auto mb-4" style="width: 80px; height: 80px; line-height: 80px;">
+                    <i class="bi bi-lightning-charge h1 mb-0"></i>
+                </div>
+                <h4 class="fw-bold">Швидка доставка</h4>
+                <p class="text-muted">Привеземо інструмент на об'єкт за 60 хвилин.</p>
+            </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="glass-card h-100 p-5 rounded-5 shadow-sm">
+                <div class="icon-box bg-warning-subtle text-warning rounded-circle mx-auto mb-4" style="width: 80px; height: 80px; line-height: 80px;">
+                    <i class="bi bi-cash-coin h1 mb-0"></i>
+                </div>
+                <h4 class="fw-bold">Чесна ціна</h4>
+                <p class="text-muted">Жодних прихованих платежів та величезних застав.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="offcanvas offcanvas-start text-white" id="sidebarMenu">
+    <div class="offcanvas-header border-bottom border-secondary p-4">
+        <h5 class="offcanvas-title fw-bold text-warning fs-3">RentalCRM</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body p-0 pt-4">
+        <div class="list-group list-group-flush">
+            <a href="#" class="side-link text-white py-3 px-4 text-decoration-none d-flex justify-content-between align-items-center bg-secondary bg-opacity-25"
+               data-bs-toggle="collapse" data-bs-target="#collapseBrands">
+                <span><i class="bi bi-tags-fill me-3 text-warning"></i>Категорії брендів</span>
+                <i class="bi bi-chevron-down opacity-50"></i>
+            </a>
+            <div class="collapse show" id="collapseBrands">
+                {% for brand in brands %}
+                <div class="ms-3 me-3 my-2">
+                    <button class="btn btn-dark w-100 text-start rounded-3 py-2 border-secondary" data-bs-toggle="collapse" data-bs-target="#brandList_{{ loop.index }}">
+                        <i class="bi bi-caret-right-fill text-warning me-2"></i> {{ brand }}
+                    </button>
+                    <div class="collapse mt-1" id="brandList_{{ loop.index }}">
+                        {% for tool in tools %}
+                            {% if tool.brand == brand %}
+                            <div class="py-2 px-4 text-white-50 model-item rounded-2 ms-3" onclick="openSingleTool('{{ tool.id }}')" style="cursor: pointer; font-size: 0.9rem;">
+                                 {{ tool.name }} {% if not tool.is_available %}<span class="badge bg-danger ms-2">Зайнято</span>{% endif %}
+                            </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<section id="delivery-section" class="container my-5 py-5" data-aos="fade-up">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Зони доставки інструменту</h2>
+        <div class="bg-warning mx-auto" style="height: 4px; width: 60px;"></div>
+    </div>
+    <div class="row g-4 align-items-center">
+        <div class="col-lg-5">
+            <div class="d-flex flex-column gap-3">
+                <div class="glass-card p-4 rounded-4 shadow-sm d-flex align-items-center">
+                    <div class="h1 mb-0 me-3 text-warning"><i class="bi bi-geo-alt-fill"></i></div>
+                    <div>
+                        <h5 class="fw-bold mb-1">Центральна зона</h5>
+                        <p class="text-muted small mb-0">Стандартна зона — деталі налаштовуються власником</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-4 rounded-4 shadow-sm d-flex align-items-center">
+                    <div class="h1 mb-0 me-3 text-primary"><i class="bi bi-geo-alt-fill"></i></div>
+                    <div>
+                        <h5 class="fw-bold mb-1">Ближня зона</h5>
+                        <p class="text-muted small mb-0">Ближня зона — деталі налаштовуються власником</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-4 rounded-4 shadow-sm d-flex align-items-center">
+                    <div class="h1 mb-0 me-3 text-danger"><i class="bi bi-geo-alt-fill"></i></div>
+                    <div>
+                        <h5 class="fw-bold mb-1">Дальня зона</h5>
+                        <p class="text-muted small mb-0">Розширена зона — вартість налаштовується власником</p>
+                    </div>
+                </div>
+
+                <div class="alert alert-warning rounded-4 mt-3 border-0 shadow-sm">
+                    <i class="bi bi-info-circle-fill me-2"></i> Від 3-х діб — <strong>Безкоштовно!</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="shadow-lg border border-5 border-white rounded-5 overflow-hidden d-flex align-items-center justify-content-center bg-light" style="height: 400px; position: relative;">
+                <div class="text-center p-4">
+                    <i class="bi bi-geo-alt text-warning display-4"></i>
+                    <p class="text-muted mb-0">Карта доставки буде налаштована власником проєкту.</p>
+                </div>
+                <div style="position: absolute; bottom: 15px; left: 15px; z-index: 10;">
+                    <span class="bg-white p-2 px-3 rounded-pill shadow-sm fw-bold small text-dark border border-warning">
+                        <i class="bi bi-truck text-warning me-1"></i> Доставка 60-90 хв
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="rules-section" class="container my-5 py-5" data-aos="fade-up">
+    <div class="row g-5">
+        <div class="col-lg-6">
+            <h2 class="fw-bold mb-4"><i class="bi bi-file-earmark-text text-warning me-2"></i>Умови оренди</h2>
+            <div class="rule-step">
+                <h6 class="fw-bold">Документи</h6>
+                <p class="text-muted small">Оренда можлива при наявності паспорта або через додаток "Дія".</p>
+            </div>
+            <div class="rule-step">
+                <h6 class="fw-bold">Застава</h6>
+                <p class="text-muted small">Для кожної одиниці техніки передбачена грошова застава.</p>
+            </div>
+            <div class="rule-step">
+                <h6 class="fw-bold">Чистота</h6>
+                <p class="text-muted small">Повернення брудного інструменту оплачується окремо.</p>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <h2 class="fw-bold mb-4"><i class="bi bi-exclamation-triangle text-danger me-2"></i>Штрафні санкції</h2>
+            <div class="fine-table shadow-sm bg-white">
+                <table class="table mb-0">
+                    <thead>
+                        <tr><th class="p-3">Порушення</th><th class="p-3 text-end">Вартість</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="p-3 small">Брудний інструмент</td><td class="p-3 text-end fw-bold">150–300 ₴</td></tr>
+                        <tr><td class="p-3 small">Затримка повернення (до 2г)</td><td class="p-3 text-end fw-bold">100 ₴/год</td></tr>
+                        <tr><td class="p-3 small text-danger">Поломка з вини клієнта</td><td class="p-3 text-end fw-bold text-danger">Ціна ремонту</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container my-5" data-aos="fade-up">
+    <div class="glass-card p-4 rounded-5 border-0 shadow-sm bg-white overflow-hidden position-relative">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h5 class="fw-bold mb-2"><i class="bi bi-shield-shaded text-primary me-2"></i>Внутрішній облік платежів</h5>
+                <p class="text-muted small mb-0">Проєкт зберігає внутрішні записи платежів. Зовнішній платіжний провайдер не підключений.</p>
+            </div>
+            <div class="col-md-4 text-end d-none d-md-block text-muted">
+                <i class="bi bi-receipt display-5"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="modal fade" id="brandModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow">
+            <div class="modal-header bg-warning border-0 p-4">
+                <h5 class="modal-title fw-bold" id="brandModalLabel">Товари</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4 bg-light" id="brandModalBody"></div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="orderModal" tabindex="-1" style="z-index: 2000;">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-header bg-dark text-white border-0">
+                <h6 class="modal-title fw-bold">Оформлення оренди</h6>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form id="orderForm">
+                    <input type="hidden" id="orderToolId">
+                    <div class="mb-3">
+                        <label class="small fw-bold text-muted">Ваше ПІБ:</label>
+                        <input type="text" id="orderName" class="form-control rounded-pill" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="small fw-bold text-muted">Телефон:</label>
+                        <input type="tel" id="orderPhone" class="form-control rounded-pill" placeholder="+380 (__) ___-__-__" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="small fw-bold text-muted">Кількість днів:</label>
+                        <input type="number" id="orderDays" class="form-control rounded-pill" value="1" min="1">
+                    </div>
+                    <button type="button" class="btn btn-warning w-100 rounded-pill fw-bold" onclick="confirmBooking(this.form)">ПІДТВЕРДИТИ</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="reviewsGalleryModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content border-0 rounded-4 shadow">
+            <div class="modal-header bg-dark text-white p-4">
+                <h5 class="modal-title fw-bold"><i class="bi bi-stars text-warning me-2"></i>Відгуки клієнтів</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+           <div class="modal-body p-4 bg-light">
+
+<div class="card border-0 shadow-sm rounded-4 mb-4">
+<div class="card-body p-4">
+
+<h6 class="fw-bold mb-3">Залишити відгук</h6>
+
+<div class="mb-3">
+<div class="star-rating mb-2" id="starRatingContainer">
+<i class="bi bi-star-fill" data-value="1"></i>
+<i class="bi bi-star-fill" data-value="2"></i>
+<i class="bi bi-star-fill" data-value="3"></i>
+<i class="bi bi-star-fill" data-value="4"></i>
+<i class="bi bi-star-fill" data-value="5"></i>
+</div>
+<input type="hidden" id="starValue">
+</div>
+
+<input type="text" id="reviewName" class="form-control rounded-pill mb-2" placeholder="Ваше ім'я">
+
+<textarea id="reviewText" class="form-control rounded-4 mb-3" rows="3" placeholder="Напишіть ваш відгук"></textarea>
+
+<button class="btn btn-warning w-100 rounded-pill fw-bold" onclick="addReview()">
+Надіслати
+</button>
+
+</div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+<div>
+<strong>Середній рейтинг:</strong>
+<span id="avgRating">0</span>
+⭐
+</div>
+
+<div>
+
+<span class="filter-star" onclick="filterReviews(0)">Всі</span>
+<span class="filter-star" onclick="filterReviews(1)">1</span>
+<span class="filter-star" onclick="filterReviews(2)">2</span>
+<span class="filter-star" onclick="filterReviews(3)">3</span>
+<span class="filter-star" onclick="filterReviews(4)">4</span>
+<span class="filter-star" onclick="filterReviews(5)">5</span>
+
+
+
+</div>
+
+</div>
+
+<div id="reviewsList"></div>
+
+</div>
+        </div>
+    </div>
+</div>
+
+<footer class="bg-dark text-white py-5 mt-5 border-top border-warning border-4">
+    <div class="container">
+        <div class="row g-4 text-center text-md-start">
+            <div class="col-md-4">
+                <h3 class="fw-bold text-warning mb-3">RentalCRM</h3>
+                <p class="opacity-75 small">Портфоліо-проєкт для демонстрації системи керування прокатом інструментів.</p>
+            </div>
+
+            <div class="col-md-4">
+                <h6 class="fw-bold text-uppercase mb-3 text-white">Де ми знаходимось</h6>
+                <p class="mb-2 opacity-75">
+                    <i class="bi bi-geo-alt-fill text-warning me-2"></i> Локація налаштовується власником проєкту
+                </p>
+                <p class="mb-2 opacity-75">
+                    <i class="bi bi-building text-warning me-2"></i> Офіс 41 кабінет
+                </p>
+                <p class="opacity-75">
+                    <i class="bi bi-clock-history text-warning me-2"></i> Видача інструменту: 08:00 - 20:00
+                </p>
+            </div>
+
+            <div class="col-md-4">
+                <h6 class="fw-bold text-uppercase mb-3 text-white">Гаряча лінія 24/7</h6>
+                <div class="bg-warning text-dark p-3 rounded-4 d-inline-block d-md-block shadow-sm">
+                    <span class="d-block mb-1">
+                        <i class="bi bi-telephone-fill me-2"></i> <strong class="fs-5">Контактні дані налаштовуються</strong>
+                    </span>
+                    <span class="badge bg-danger">LIVE</span>
+                    <small class="ms-1 fw-bold text-uppercase" style="font-size: 0.7rem;">Безкоштовно та цілодобово</small>
+                </div>
+                <p class="mt-3 small opacity-50">З питань технічної підтримки та бронювання телефонуйте в будь-який час.</p>
+            </div>
+        </div>
+
+        <hr class="my-4 opacity-25 border-white">
+
+        <div class="text-center">
+            <p class="opacity-50 small mb-0">RentalCRM — портфоліо-проєкт. Ліцензія проєкту ще не призначена.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    window.indexTools = JSON.parse('{{ tools | tojson | safe if tools else "[]" }}');
+    AOS.init({ duration: 800, once: true });
+</script>
+<script src="/static/js/main.js"></script>
+</body>
+</html>

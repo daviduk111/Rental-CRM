@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="repair-section fade-in">
+
+    <div class="repair-hero text-center shadow-lg">
+        <div class="badge bg-warning text-dark mb-3 px-3 py-2 rounded-pill fw-bold text-uppercase">Сервіс №1 у Білій Церкві</div>
+        <h1 class="display-4 fw-bold mb-3">Ремонт інструменту <span class="text-warning">RentalCRM</span></h1>
+        <p class="lead opacity-75 mx-auto" style="max-width: 700px;">
+            Повертаємо до життя бензопили, перфоратори, генератори та будь-яку будівельну техніку. Швидка діагностика та оригінальні запчастини.
+        </p>
+        <div class="mt-4">
+            <a href="#order-repair" class="btn btn-warning btn-lg px-5 fw-bold rounded-pill">Залишити заявку</a>
+        </div>
+    </div>
+
+    <div class="row g-5">
+        <div class="col-lg-8">
+            <h3 class="fw-bold mb-4">Наші послуги</h3>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card service-card h-100 p-3 border-0 shadow-sm rounded-4">
+                        <div class="card-body">
+                            <div class="service-icon-box"><i class="fas fa-bolt"></i></div>
+                            <h5 class="fw-bold">Електроінструмент</h5>
+                            <p class="text-muted small">Шліфмашини, дрилі, лобзики, перфоратори всіх брендів.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card service-card h-100 p-3 border-0 shadow-sm rounded-4">
+                        <div class="card-body">
+                            <div class="service-icon-box"><i class="fas fa-gas-pump"></i></div>
+                            <h5 class="fw-bold">Бензотехніка</h5>
+                            <p class="text-muted small">Мотокоси, бензопили, віброплити та генератори.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card service-card h-100 p-3 border-0 shadow-sm rounded-4">
+                        <div class="card-body">
+                            <div class="service-icon-box"><i class="fas fa-plug"></i></div>
+                            <h5 class="fw-bold">Зварювальне обл.</h5>
+                            <p class="text-muted small">Ремонт інверторів, напівавтоматів та плазморізів.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card service-card h-100 p-3 border-0 shadow-sm rounded-4">
+                        <div class="card-body">
+                            <div class="service-icon-box"><i class="fas fa-tools"></i></div>
+                            <h5 class="fw-bold">Запчастини</h5>
+                            <p class="text-muted small">Власний склад оригінальних деталей Stihl, Bosch, Makita.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5 p-5 bg-white rounded-4 shadow-sm">
+                <h3 class="fw-bold mb-4">Як відбувається ремонт</h3>
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <h6 class="fw-bold">Діагностика</h6>
+                    <p class="text-muted small m-0">Виявляємо несправність протягом 24 годин.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <h6 class="fw-bold">Узгодження</h6>
+                    <p class="text-muted small m-0">Телефонуємо вам, кажемо вартість запчастин та роботи.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <h6 class="fw-bold">Ремонт та тест</h6>
+                    <p class="text-muted small m-0">Виконуємо ремонт та перевіряємо інструмент під навантаженням.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="contact-card p-4 mb-4">
+                <h5 class="fw-bold mb-3">Наші контакти</h5>
+                <div class="d-flex mb-3">
+                    <i class="fas fa-map-marker-alt text-warning mt-1 me-3"></i>
+                    <p class="small m-0">Локація та офіс налаштовуються власником проєкту</p>
+                </div>
+                <div class="d-flex mb-3">
+                    <i class="fas fa-phone text-warning mt-1 me-3"></i>
+                    <p class="small m-0">Контактний телефон налаштовується власником проєкту</p>
+                </div>
+                <div class="d-flex mb-0">
+                    <i class="fas fa-clock text-warning mt-1 me-3"></i>
+                    <p class="small m-0">Пн-Пт 09:00 – 18:00<br>Сб-Нд: Вихідний</p>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden" id="order-repair">
+                <div class="bg-dark p-3 text-center">
+                    <h6 class="text-warning m-0 fw-bold">ЗАЯВКА НА РЕМОНТ</h6>
+                </div>
+                <div class="card-body p-4">
+                    <form id="repairForm">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Ваше ім'я</label>
+                            <input type="text" class="form-control bg-light border-0" placeholder="Іван Іванов" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Телефон</label>
+                            <input type="tel" class="form-control bg-light border-0" placeholder="+380..." required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Що сталось?</label>
+                            <textarea class="form-control bg-light border-0" rows="3" placeholder="Не заводиться бензопила..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100 fw-bold py-2">ВІДПРАВИТИ</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', path='js/main.js') }}"></script>
+{% endblock %}
